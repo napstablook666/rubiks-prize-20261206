@@ -1,0 +1,9 @@
+/kit/
+/upstream/
+/research/
+/.omt3/
+/tools/
+/solver/native/
+/node_modules/
+/out/
+/*.tgz
