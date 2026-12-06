@@ -16,6 +16,7 @@
     "main.ts",
     "solver/solve.mjs",
     "solver/min2phase.cjs",
+    "solver/practice.mjs",
     "LICENSE",
     "THIRD_PARTY_NOTICES.md",
     "README.md"

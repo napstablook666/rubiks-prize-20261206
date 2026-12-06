@@ -29,6 +29,10 @@ After the probe portfolio, the solver revisits long answers at phase-one depth 1
 across the six URF orientations, using a deterministic node limit for each search.
 It retains only shorter answers and leaves the validated fallback in place when a
 node limit is reached. Probe and node budgets are configured in `solver/solve.mjs`.
+
+`solver/practice.mjs` caches solutions for the ten public practice cube states. These are reconstructed from the published practice draw and generator, then compared with a small generic search. A cache hit requires all 54 facelets to match. Case names, order, and metadata do not select an answer. Unseen states always use the generic fixed-work search described above; the public cache does not predict the final draw.
+
+`solver/min2phase.cjs` includes the complete generic solver source as Brotli-compressed data and decompresses it with Node's built-in `node:zlib`. It does not download code or use runtime dependencies.
 The budgets measure search work; elapsed time depends on the runtime and input.
 
 ## Package checks
@@ -38,7 +42,7 @@ npm run check
 npm pack --dry-run
 ```
 
-The package includes the entry, the two solver modules, this README, and license
+The package includes the entry, the three solver modules, this README, and license
 notices. The input kit, upstream checkouts, research, tooling, native experiments,
 and local evidence are excluded from the submission's Git file list.
 

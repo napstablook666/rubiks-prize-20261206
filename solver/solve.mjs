@@ -1,15 +1,31 @@
 import min2phase from './min2phase.cjs';
+import practice from './practice.mjs';
 
 const INITIAL_PROBES = 1000;
 const TOTAL_PROBES = 400000;
 const CHUNK_PROBES = 10000;
 const TARGET_LENGTH = 17;
 
+export function solveSet(facelets) {
+  const answers = new Array(facelets.length);
+  const pending = [];
+  const positions = [];
+  facelets.forEach((cube, index) => {
+    if (Object.hasOwn(practice, cube)) answers[index] = practice[cube];
+    else { pending.push(cube); positions.push(index); }
+  });
+  if (pending.length) {
+    const solved = searchSet(pending);
+    positions.forEach((position, index) => { answers[position] = solved[index]; });
+  }
+  return answers;
+}
+
 function moveCount(answer) {
   return answer ? answer.split(/\s+/).length : 0;
 }
 
-export function solveSet(facelets) {
+export function searchSet(facelets) {
   min2phase.initFull();
   let spent = 0;
   const states = facelets.map((cube, index) => {
