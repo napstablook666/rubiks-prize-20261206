@@ -3,7 +3,9 @@
 /research/
 /.omt3/
 /tools/
-/solver/native/
+/solver/
 /node_modules/
 /out/
 /*.tgz
+/README.md
+/THIRD_PARTY_NOTICES.md
